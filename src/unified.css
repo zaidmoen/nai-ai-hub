@@ -1,0 +1,85 @@
+/* Shared navigation and search use the same theme tokens as the catalog. */
+.unified {--control:11px;min-height:100dvh;background:var(--bg)}
+.unified .content {min-width:0}
+.shell.unified .content .topbar {
+ padding:12px clamp(14px,2.3vw,40px);gap:9px;min-height:72px;
+ background:color-mix(in srgb,var(--bg) 96%,transparent);
+ border-color:var(--line);color:var(--ink);z-index:30
+}
+.unified .topbar .landing-brand {gap:6px}
+.unified .topbar .landing-brand img {width:53px;height:44px}
+.unified .topbar .landing-brand b {color:var(--ink);font-size:20px}
+.unified .topbar .landing-brand small {font-size:10px;color:var(--muted)}
+.hub-links {display:flex;align-items:center;justify-content:safe center;overflow-x:auto;flex:1;scrollbar-width:thin;scroll-padding:10px}
+.hub-links a {font-size:clamp(13px,.88vw,15px);font-weight:550;color:var(--muted);white-space:nowrap;
+ padding:0 clamp(8px,.72vw,15px);line-height:40px;border-radius:var(--control);flex:none}
+.hub-links a:hover,.finder button:hover {color:var(--ink);background:var(--raised)}
+.hub-links a.active,.finder button[aria-pressed=true],.finder .command-row[aria-selected=true] {
+ color:var(--accent);background:var(--soft)
+}
+.hub-links a:focus-visible,.finder button:focus-visible {outline-offset:-2px}
+.unified .topbar :is(.hub-search,.button,.icon-button){
+ display:flex;align-items:center;justify-content:center;gap:9px;height:42px;min-width:42px;
+ background:var(--surface);border:1px solid var(--line);border-radius:var(--control);color:var(--ink);flex:none
+}
+.unified .topbar button:hover {border-color:var(--accent)}
+.hub-search {padding:0 12px;font-size:14px}
+.hub-search kbd {background:var(--raised);border:1px solid var(--line);color:var(--muted);font:12px system-ui;padding:2px 5px;border-radius:5px}
+.hub-section {max-width:1540px;margin:auto;padding:clamp(14px,2.5vw,38px)}
+.unified :is(.button,.icon-button,.search,.radar-search) {border-radius:var(--control)}
+.unified :is(.button,.icon-button) {min-height:40px}
+.unified :is(.panel,.resource-list .tool-row) {border-radius:16px}
+.unified :is(input,textarea) {caret-color:var(--accent)}
+.unified ::selection {background:var(--accent);color:var(--bg)}
+.unified .gateway-hubs {scroll-margin-top:135px}
+.dialog:has(.finder) {width:min(680px,95vw);max-height:92dvh}
+.dialog:has(.finder) .dialog-content,.finder,.finder .command-list {grid-template-columns:minmax(0,1fr)}
+.finder {display:grid;gap:12px}
+.finder .search {min-height:50px;border:1px solid var(--line);background:var(--bg);padding-inline:14px}
+.finder .search:focus-within {border-color:var(--accent)}
+.finder .search input {min-width:0;font-size:16px;flex:1}
+.finder .search button,.scopes button {color:var(--muted);background:none;border:none;border-radius:8px;padding:7px 10px}
+.finder .search button {font-size:20px}
+.scopes {display:flex;flex-wrap:wrap;gap:3px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.scopes button {font-size:13px;min-height:36px;font-weight:550}
+.finder .command-list {max-height:42dvh;overscroll-behavior:contain;scrollbar-color:var(--line) transparent}
+.finder .command-row {min-width:0;min-height:58px;padding:9px 12px}
+.finder .command-row b {font-size:15px;overflow-wrap:anywhere}
+.finder .command-row[aria-selected=true] {border-color:var(--accent)}
+.finder .command-row[aria-selected=true] small {color:var(--ink)}
+.finder .command-row .mark {flex:none}
+.key-guide {white-space:pre-wrap;border-top:1px solid var(--line);padding-top:10px}
+.no-hits {text-align:center;padding:22px 4px}
+.no-hits p {margin-bottom:12px}
+@media(max-width:1350px){
+ .shell.unified .content .topbar {flex-wrap:wrap;padding-block:8px 5px;row-gap:4px}
+ .hub-links {order:5;flex:1 0 100%;width:100%;justify-content:safe center;scrollbar-width:none}
+ .hub-links a {padding-inline:13px;font-size:14px}
+ .hub-search {margin-inline-start:auto}
+}
+@media(max-width:650px){
+ .shell.unified .content .topbar {gap:5px;padding-inline:10px}
+ .unified .topbar .landing-brand img {width:42px;height:39px}
+ .unified .topbar .landing-brand small,.hub-search kbd,.key-guide {display:none}
+ .unified .topbar .button,.unified .topbar .hub-search {padding-inline:9px}
+ .hub-links a {line-height:42px;padding-inline:11px}
+ .finder .scopes {flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+ .scopes button {flex:none;min-height:42px}
+ .finder .command-list {max-height:46dvh}
+ .finder .command-row {padding-inline:6px}
+}
+@media(max-width:365px){.hub-search span{display:none}}
+@media(max-height:520px){.finder .command-list{max-height:36dvh}.key-guide{display:none}}
+
+
+.unified :is(.radar-feature,.roadmap-feature,.skills-inspector,.prompt-editor-panel,.mcp-studio-detail,.arena-selection-bar) {
+ scroll-margin-top:90px
+}
+@media(max-width:1350px){
+ .unified :is(.radar-feature,.roadmap-feature,.skills-inspector,.prompt-editor-panel,.mcp-studio-detail,.arena-selection-bar) {
+  scroll-margin-top:122px
+ }
+}
+@media(max-width:900px){
+ .hub-links {scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+}

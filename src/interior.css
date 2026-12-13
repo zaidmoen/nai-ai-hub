@@ -1,0 +1,181 @@
+@font-face{font-family:PlexAr;src:url('/fonts/plex-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:PlexAr;src:url('/fonts/plex-600.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:PlexAr;src:url('/fonts/plex-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+/* Shared frame for task pages. Keep the landing scene independent. */
+.interior{
+ font-family:PlexAr,system-ui,sans-serif;max-width:1620px;margin:auto;
+ padding:0 clamp(16px,3.8vw,68px) 38px;--panel:#131826;--border:#2b3245;
+ --copy:#edf0f9;--dim:#b4bbce;--lav:#c6afff;--wash:#292443;--base:#0b0e18;
+ color:var(--copy)
+}
+:root[data-theme=light] .interior{
+ --panel:#fff;--border:#d9dce7;--copy:#232537;--dim:#565e73;
+ --lav:#6541a9;--wash:#eee8ff;--base:#f5f6fa
+}
+.shell:has(.interior){background:var(--bg)}
+.interior :is(.skills-world,.tools-hub,.studio-page,.prompt-world,.experience-page){
+ background:transparent!important;color:var(--copy);padding:0;--line:var(--border);--ink:var(--copy);--accent:var(--lav);--muted:var(--dim);--soft:var(--wash);--surface:var(--panel);--bg:var(--base);
+ --radar-muted:var(--dim);--radar-ink:var(--copy);--radar-border:var(--border);--skill-border:var(--border);--prompt-line:var(--border)
+}
+.interior .section-title{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ gap:18px;padding:30px 0 24px;margin-bottom:22px;border-bottom:1px solid var(--border);
+ color:var(--dim);font-size:13px;font-weight:500
+}
+.interior .section-title>div:first-child>span{padding-inline:6px;opacity:.65}
+.interior .section-title h1{font:700 clamp(29px,2.45vw,39px)/1.25 PlexAr,system-ui,sans-serif;color:var(--copy);margin:10px 0 5px;letter-spacing:0}
+.interior .section-title p{font-size:16px;line-height:1.6;color:var(--dim);margin:0}
+.interior .section-actions,.interior .section-actions>div{
+ display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:static;
+ margin:0;font:500 14px/1.5 PlexAr,system-ui,sans-serif;color:var(--dim)
+}
+.interior .section-actions :is(a,button),.model-tabs button{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ color:var(--copy);background:var(--panel);border:1px solid var(--border);
+ padding:8px 14px;min-height:40px;font-size:14px;border-radius:8px;box-shadow:none
+}
+.interior .section-actions :is(button,a):hover,.model-tabs button:hover{border-color:var(--lav)}
+.interior :is(.tools-hub-workspace,.prompt-workspace,.mcp-studio-grid,.arena-studio-canvas){padding:0}
+.interior .arena-studio,.interior .skills-collection{display:block}
+.model-tabs nav{display:flex;gap:7px;overflow:auto;padding:2px 0 15px}
+.model-tabs button{white-space:nowrap;flex:none}
+.interior :is(.model-tabs .active,.section-actions .is-active,.tools-hub-sidebar .active,.prompt-explore .active,.prompt-categories .active,.skills-categories .active,.roadmap-trackbar .active,.timeline-entry.active){
+ color:var(--lav)!important;background:var(--wash)!important;border-color:var(--lav)!important;box-shadow:none!important
+}
+.interior :is(.experience-page,.tools-hub-card,.roadmap-feature,.radar-feature,.learning-map,.learning-node,.skills-card,.skills-inspector):before,
+.interior :is(.tools-hub-card,.roadmap-feature,.radar-feature,.learning-node,.skills-card):after,
+.interior :is(.skills-inspector-art,.node-illustration,.map-ambient,.map-line){display:none!important}
+.interior :is(.tools-hub-card,.tools-hub-sidebar,.skills-card,.skills-inspector,.prompt-editor-panel,.prompt-template-list article,.arena-selection-bar,.arena-dashboard article,.arena-summary,.arena-analytics,.arena-key-metrics,.arena-detail-table,.arena-rank-panel,.arena-saved-panel,.mcp-server-library,.mcp-studio-detail,.mcp-setup-grid>*,.radar-feature,.radar-timeline,.radar-department,.radar-detail,.roadmap-feature,.learning-node,.roadmap-detail-panel,.roadmap-side-block,.panel,.stat){
+ background:var(--panel)!important;box-shadow:none!important;border:1px solid var(--border)!important;border-radius:12px!important;color:var(--copy)
+}
+.interior :is(.skills-card.chosen,.learning-node.active,.tools-hub-card:hover,.skills-card:hover,.stat.selected){
+ border-color:var(--lav)!important;background:color-mix(in srgb,var(--wash) 38%,var(--panel))!important
+}
+.interior :is(.skills-primary,.prompt-primary,.studio-primary,.radar-primary,.button.primary){
+ background:#7144c4!important;color:white!important;box-shadow:none!important;border:1px solid #8054cd!important;border-radius:8px!important
+}
+.interior :is(.skills-primary,.prompt-primary,.studio-primary,.radar-primary,.button.primary):hover{background:#6038aa!important}
+.interior :is(button,a){text-shadow:none}
+.interior :is(.tools-hub-card h2,.skills-card h2,.studio-panel-heading h2,.prompt-section-title h2,.radar-panel-title h2,.radar-department h3,.roadmap-side h3){font-size:18px;color:var(--copy)}
+.interior :is(.tools-hub-card>p,.skills-card-copy p,.skills-inspector-body>p,.feature-copy p,.roadmap-feature-copy p,.radar-detail p,.detail-lead,.panel p){font-size:15px;color:var(--dim);line-height:1.75}
+.interior :is(.tools-hub-card,.skills-card){transform:none!important}
+.interior .tools-hub-card{min-height:218px;padding:19px}
+.interior .tools-hub-card-actions :is(a,button),.interior .tools-hub-sidebar button{font-size:14px}
+.interior .skills-card-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:15px}
+.interior .skills-card-open{min-height:185px;gap:12px;padding:18px;align-items:flex-start;color:var(--copy)}
+.interior .skills-card-copy{padding:0;text-align:start}
+.interior .skills-card-meta{font-size:12px;margin-top:auto;padding-top:12px}
+.interior .skills-inspector-body{padding:38px 20px 20px}
+.interior .skills-inspector{margin-top:26px}
+.interior .skills-card-copy p{display:block;overflow:visible}
+.interior .skills-card-arrow{top:18px;bottom:auto}
+
+.interior :is(.radar-feature,.roadmap-feature){display:block;min-height:0}
+.interior :is(.feature-copy,.roadmap-feature-copy){padding:clamp(18px,2vw,32px);width:auto;max-width:none}
+.interior :is(.feature-copy,.roadmap-feature-copy) h2{font-size:clamp(24px,2.2vw,34px);letter-spacing:0;line-height:1.35;color:var(--copy)}
+.interior .roadmap-feature-copy{display:grid;grid-template-columns:1fr auto;column-gap:28px}
+.roadmap-feature-copy>*{grid-column:1}
+.interior .roadmap-feature-copy .feature-actions{grid-column:2;grid-row:1/6;align-self:center;margin:0}
+.interior .roadmap-progress{max-width:560px;background:var(--border)}
+.interior .learning-map{background:none;padding:0;border:none;overflow:visible}
+.interior .learning-node{min-height:145px;height:auto;gap:10px;transform:none;padding:18px;text-align:start;align-items:stretch}
+.interior .learning-node strong{font-size:18px}
+.interior .roadmap-trackbar button,.interior .timeline-text b,.interior .department-row,.interior .prompt-template-select b,.interior .prompt-explore button,.interior .mcp-server-select b{font-size:14px}
+.interior .learning-node.complete{border-inline-start:4px solid #30b894!important}
+.interior .roadmap-section-title h2,.interior .radar-section-head h2{font-size:23px}
+.interior :is(.roadmap-section-title,.radar-section-head) .eyebrow{display:none}
+.interior .radar-toolbar{margin-top:0}
+.interior :is(.prompt-code-area textarea,.prompt-lines){font-size:14px;line-height:24px}
+.interior .prompt-template-select small,.interior .timeline-date,.interior .arena-summary-values,.interior .mcp-setup-steps button,.interior .arena-selection-label small{font-size:12px}
+.interior .arena-summary-cards>article{border-top:3px solid var(--lav)!important}
+.interior .arena-studio-canvas .arena-selection-bar{margin-top:0}
+.interior .mcp-detail-intro{background:none}
+.interior .mcp-studio-detail{padding:15px}
+.interior .mcp-setup-grid>*{padding:14px}
+.interior .mcp-terminal-panel{min-width:0}
+@media(min-width:1150px){
+ .interior .prompt-workspace{grid-template-columns:minmax(230px,23%) minmax(0,1fr) minmax(235px,23%);gap:18px}
+ .interior .prompt-explore{display:flex;grid-column:1/-1;gap:6px;align-items:center;flex-wrap:wrap}
+ .interior .prompt-explore h2{display:none}
+ .interior .prompt-explore :is(button,a){width:auto;margin:0;padding:9px 14px;min-height:39px}
+}
+@media(max-width:1350px){
+ .interior .skills-inspector{top:125px;max-height:calc(100dvh - 140px)}
+}
+@media(max-width:780px){
+ .interior .section-title{padding:20px 0 16px;margin-bottom:16px;gap:12px}
+ .interior .section-title h1{margin:6px 0}
+ .interior .section-title p{font-size:14px}
+ .interior .section-actions :is(button,a),.model-tabs button{padding:8px 10px;font-size:13px}
+ .interior .roadmap-feature-copy{display:block}
+ .interior .roadmap-feature-copy .feature-actions{margin-top:15px}
+ .interior .skills-inspector{margin-top:0}
+ .interior .learning-node{min-height:125px}
+ .interior .mcp-studio-detail{padding:10px}
+}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.desk a,.saved-list article{display:flex;gap:18px;align-items:center}
+.desk a{padding:24px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.desk a:hover{border-color:var(--lav)}
+.desk a>.glyph:first-child{width:30px;height:30px;color:var(--lav)}
+.desk a>.glyph:last-child{margin-inline-start:auto}
+[dir=rtl] .desk a>.glyph:last-child{transform:rotate(180deg)}
+.desk small,.desk p,.saved-list p{font-size:15px;color:var(--dim)}
+.desk h2,.saved-head h2{font-size:22px;margin:5px 0}
+.desk progress{accent-color:var(--lav);max-width:100%;height:9px}
+.saved-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:36px 0 18px}
+.saved-head input{border:1px solid var(--border);background:var(--panel);padding:10px 14px;border-radius:8px;width:min(100%,340px)}
+.saved-list article{padding:18px 0;border-top:1px solid var(--border)}
+.saved-list a{flex:1}
+.saved-empty{padding:40px 20px;text-align:center;border-block:1px solid var(--border)}
+.saved-empty p{margin-bottom:18px}
+@media(max-width:740px){.desk{grid-template-columns:1fr}.desk a{padding:16px}.desk h2{font-size:19px}}
+.interior .section-title{padding-top:24px}
+.interior .section-title>div:first-child{line-height:1.6}
+.interior :is(.prompt-search,.discovery-search,.skills-search,.radar-search,.arena-catalog-search,.tools-hub-views,.tools-hub-toolbar select,.mcp-library-filters select,.prompt-sort select,.skills-controls select){
+ background:var(--panel)!important;border:1px solid var(--border)!important;border-radius:8px!important;color:var(--copy)!important;box-shadow:none!important
+}
+.interior input[type=search]{color:var(--copy)!important}
+.interior input::placeholder{color:var(--dim)!important}
+.interior :is(.prompt-search,.discovery-search,.skills-search,.radar-search,.arena-catalog-search) input{background:transparent!important;color:var(--copy)!important}
+.interior :is(.prompt-search,.discovery-search,.skills-search,.radar-search,.arena-catalog-search):focus-within{border-color:var(--lav)!important}
+.interior :is(.skills-card-meta,.prompt-status,.feature-date,.timeline-date,.arena-status,.tools-hub-result-meta,.mcp-library-caption){color:var(--dim)!important}
+.interior :is(.category-rail,.skills-categories,.prompt-categories,.roadmap-trackbar) button,.interior .roadmap-track-chip{
+ background:var(--panel)!important;color:var(--copy)!important;border:1px solid var(--border)!important;border-radius:8px!important;box-shadow:none!important
+}
+.interior :is(.category-rail,.skills-categories,.prompt-categories,.roadmap-trackbar) :is(button.active,button[aria-pressed=true],button:hover){background:var(--wash)!important;color:var(--lav)!important;border-color:var(--lav)!important}
+.interior .tools-hub-card-actions button,.interior .tools-hub-card-quick a,.interior .tools-hub-card-quick button,.interior .tools-hub-card-head h2 button{color:var(--copy)}
+.interior .tools-hub-card-actions button:hover{color:var(--lav)}
+:root[data-theme=light] .shell.unified:has(.interior){background:var(--bg)}
+:root[data-theme=light] .interior :is(.mcp-server-row,.prompt-template,.timeline-entry,.arena-summary-cards article,.arena-analytics article,.arena-analytics section,.arena-full-panel,.roadmap-gallery button,.arena-methodology,.stage-work,.skills-outcome,.skills-steps,.skills-related,.mcp-bottom-network,.mcp-setup-steps button,.prompt-output,.prompt-variables,.tools-hub-compare-note,.arena-index-note){
+ background:#f5f6fb!important;color:var(--copy)!important;border-color:var(--border)!important;box-shadow:none!important
+}
+:root[data-theme=light] .interior :is(.mcp-server-row,.prompt-template,.timeline-entry,.roadmap-gallery button):is(.active,.selected,:hover){background:var(--wash)!important;border-color:var(--lav)!important}
+:root[data-theme=light] .interior :is(.mcp-server-row,.timeline-entry,.prompt-template,.skills-card,.tools-hub-card,.arena-rank-row,.prompt-editor-title,.arena-selection-label,.arena-snapshot,.studio-panel-heading,.roadmap-gallery,.learning-node,.skills-inspector-body,.department-row,.arena-summary-cards,.arena-analytics,.arena-detail-table,.arena-full-panel,.stage-work,.mcp-detail-title,.mcp-setup-steps,.mcp-bottom-network,.roadmap-side-block,.roadmap-detail-panel,.prompt-explore,.arena-methodology) :is(h2,h3,h4,b,strong,small,span,p,td,th,label,li,a,button):not(.mark,.button,.skills-primary,.radar-primary,.studio-primary,.studio-secondary,.node-number,.mcp-transport,.prompt-primary,.prompt-secondary,.arena-rank-number,.icon-button,.copy-button){
+ color:var(--copy)!important
+}
+:root[data-theme=light] .interior :is(.prompt-explore,.prompt-editor-title,.skills-related,.skills-inspector-meta,.tools-hub-card-tags,.skills-card-meta,.mcp-setup-steps,.department-row,.timeline-entry,.arena-summary-name,.roadmap-gallery,.stage-topics,.mcp-detail-title,.prompt-template,.mcp-bottom-network,.mcp-server-row) :is(button,span,a):not(.mark,.mcp-transport,.button,.skills-primary,.prompt-primary,.studio-primary){background-color:transparent!important}
+:root[data-theme=light] .interior :is(.eyebrow,.node-state,.node-cta,.timeline-text,.arena-status,.mcp-server-library h2,.prompt-templates h2,.tools-hub-sidebar h2,.tools-hub-sidebar p,.roadmap-section-title,.feature-copy .feature-date,.mcp-library-caption,.mcp-library-caption span,.radar-toolbar small,.tools-hub-card-quick button,.tools-hub-card-head h2 button,.tools-hub-result-meta span){color:var(--dim)!important}
+:root[data-theme=light] .interior :is(.feature-tags,.roadmap-feature-metrics,.studio-tags) span{background:var(--wash)!important;color:var(--lav)!important}
+:root[data-theme=light] .interior :is(.tools-hub-views button,.radar-quiet,.tools-hub-card-actions button,.skills-card-arrow,.tools-hub-card-quick button,.tools-hub-card-quick a){background:var(--wash)!important;color:var(--lav)!important}
+:root[data-theme=light] .interior .tools-hub-views button[aria-pressed=true]{background:var(--lav)!important;color:#fff!important}
+:root[data-theme=light] .interior :is(.arena-saved-empty p,.arena-index-note b,.arena-index-note a,.arena-summary-values dt,.arena-summary-values dd,.radar-update,.radar-update b,.radar-panel-title span,.radar-detail a,.radar-section-head a,.department-head button,.radar-notice,.roadmap-section-title span,.mcp-command-label,.mcp-studio-disclaimer,.mcp-detail-title p,.arena-status,.prompt-section-title span){color:var(--dim)!important}
+:root[data-theme=light] .interior :is(.prompt-section-title span,.prompt-secondary,.skills-inspector button.skills-close,.studio-panel-heading b,.studio-segment,.studio-segment button,.table-scroll th,.stage-work>div,.radar-toolbar .radar-filter,.radar-toolbar .radar-filter span,.department-head button,.roadmap-side-block a,.mcp-network-buttons button,.skills-inspector-meta span){background:var(--wash)!important;color:var(--copy)!important;border-color:var(--border)!important}
+:root[data-theme=light] .interior .studio-segment button[aria-pressed=true],:root[data-theme=light] .interior .radar-toolbar button[aria-pressed=true]{background:var(--lav)!important;color:#fff!important}
+:root[data-theme=light] .interior .chart-svg text{fill:var(--dim)}
+.interior .section-title .section-actions button{margin:0}
+.interior .section-title .section-actions .prompt-primary{color:#fff!important}
+.interior .tools-hub-card-quick button[aria-pressed=true],.interior .tools-hub-card-actions button[aria-pressed=true]{background:var(--lav)!important;color:var(--base)!important}
+.interior .section-title .section-actions .arena-snapshot{flex-wrap:wrap}
+.interior .section-title .section-actions .arena-snapshot span{font-size:13px}
+.interior :is(.skills-card-meta,.tools-hub-card-tags,.prompt-template-select,.arena-summary-values,.mcp-server-select,.timeline-text,.learning-node) small{font-size:12px}
+.interior .timeline-text b,.interior .mcp-server-select b,.interior .prompt-template-select b{line-height:1.5}
+.interior .tools-hub-card :is(.tools-hub-card-head h2 button,.tools-hub-card-actions button){font-family:inherit}
+@media(max-width:780px){
+ .interior .section-actions .radar-filters{gap:5px}
+ .interior .section-actions .radar-filters button{padding-inline:8px}
+ .interior .section-title .section-actions{max-width:100%}
+ .interior .section-actions .studio-banner-actions{flex-wrap:wrap}
+ .interior .section-actions .roadmap-intro-meta{font-size:13px}
+ .interior :is(.skills-search,.prompt-search,.radar-search,.discovery-search) input{font-size:16px}
+}
